@@ -1,0 +1,51 @@
+{
+  "pack": "AFTERHOURS TRANSMISSION",
+  "side": "GREEN",
+  "button_position": 2,
+  "status": "Achievable",
+  "preset": {
+    "pos": 1,
+    "name": "CONCRETE ROOM",
+    "comment": "short dense dark warehouse room. handle = room size, shake = metal clank",
+    "list": [
+      {
+        "effect": "EQUALISER",
+        "CUTOFF": 0.4,
+        "Q": 0.6,
+        "GAIN": 0.25
+      },
+      {
+        "effect": "RING",
+        "frequency": 55.0,
+        "mix": 0.0
+      },
+      {
+        "effect": "REVERB",
+        "time": 0.3,
+        "wet-level": 0.45,
+        "dry-level": 0.9,
+        "highpass-cutoff": 0.15
+      },
+      {
+        "effect": "LOWPASS",
+        "cutoff": 0.55
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "row": 2,
+      "param": "time",
+      "depth": 0.4
+    },
+    "shake": {
+      "row": 1,
+      "param": "mix",
+      "depth": 0.35
+    },
+    "trigger": {
+      "row": 4
+    }
+  }
+}

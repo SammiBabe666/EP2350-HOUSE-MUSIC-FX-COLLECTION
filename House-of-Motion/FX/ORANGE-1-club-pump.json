@@ -1,0 +1,54 @@
+{
+  "pack": "HOUSE OF MOTION",
+  "side": "ORANGE",
+  "button_position": 1,
+  "status": "Achievable approximation",
+  "preset": {
+    "pos": 0,
+    "name": "CLUB PUMP",
+    "comment": "filtered quarter-note pump. handle opens the filter, shake ducks hard",
+    "list": [
+      {
+        "effect": "EQUALISER",
+        "CUTOFF": 0.12,
+        "Q": 0.3,
+        "GAIN": 0.2
+      },
+      {
+        "effect": "LOWPASS",
+        "cutoff": 0.3
+      },
+      {
+        "effect": "DELAY",
+        "time": 0.1,
+        "wet-level": 0.0,
+        "dry-level": 1.0,
+        "echo": 0.0
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "row": 1,
+      "param": "cutoff",
+      "depth": 0.7
+    },
+    "shake": {
+      "row": 2,
+      "param": "dry-level",
+      "depth": -0.8
+    },
+    "lfo": {
+      "row": 2,
+      "param": "dry-level",
+      "depth": 0.55,
+      "shape": "sawtooth",
+      "speed": 2.07,
+      "phase": 0
+    },
+    "trigger": {
+      "row": 3
+    }
+  }
+}

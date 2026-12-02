@@ -1,0 +1,57 @@
+{
+  "pack": "AFTERHOURS TRANSMISSION",
+  "side": "ORANGE",
+  "button_position": 3,
+  "status": "Achievable",
+  "preset": {
+    "pos": 2,
+    "name": "GHOST VOCAL",
+    "comment": "octave-down haunted voice. handle = darkness, shake = apparition",
+    "list": [
+      {
+        "effect": "HIGHPASS",
+        "cutoff": 0.12
+      },
+      {
+        "effect": "HARMONY",
+        "pitch": 0.5,
+        "dry-level": 0.35
+      },
+      {
+        "effect": "LOWPASS",
+        "cutoff": 0.7
+      },
+      {
+        "effect": "REVERB",
+        "time": 0.7,
+        "wet-level": 0.3,
+        "dry-level": 0.85,
+        "highpass-cutoff": 0.2
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "row": 2,
+      "param": "cutoff",
+      "depth": -0.55
+    },
+    "shake": {
+      "row": 3,
+      "param": "wet-level",
+      "depth": 0.5
+    },
+    "lfo": {
+      "row": 1,
+      "param": "pitch",
+      "depth": 0.01,
+      "shape": "random",
+      "speed": 1.5,
+      "phase": 0
+    },
+    "trigger": {
+      "row": 4
+    }
+  }
+}

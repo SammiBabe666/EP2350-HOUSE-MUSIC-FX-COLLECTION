@@ -1,0 +1,54 @@
+{
+  "pack": "HOUSE OF MOTION",
+  "side": "ORANGE",
+  "button_position": 2,
+  "status": "Achievable",
+  "preset": {
+    "pos": 1,
+    "name": "DISCO FEVER",
+    "comment": "warm drive + moving disco peak. handle = filter, shake = sweep",
+    "list": [
+      {
+        "effect": "DIST",
+        "amount": 4.0,
+        "mix": 0.35,
+        "lowpass-cutoff": 0.8,
+        "highpass-cutoff": 0.05
+      },
+      {
+        "effect": "EQUALISER",
+        "CUTOFF": 0.6,
+        "Q": 0.45,
+        "GAIN": 0.35
+      },
+      {
+        "effect": "LOWPASS",
+        "cutoff": 0.35
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "row": 2,
+      "param": "cutoff",
+      "depth": 0.65
+    },
+    "shake": {
+      "row": 1,
+      "param": "CUTOFF",
+      "depth": 0.3
+    },
+    "lfo": {
+      "row": 1,
+      "param": "CUTOFF",
+      "depth": 0.15,
+      "shape": "sine",
+      "speed": 0.5,
+      "phase": 0
+    },
+    "trigger": {
+      "row": 3
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "pack": "HOUSE OF MOTION",
+  "side": "GREEN",
+  "button_position": 4,
+  "status": "Achievable",
+  "preset": {
+    "pos": 3,
+    "name": "HANDS UP",
+    "comment": "big delay + reverb for vocal throws. handle = space, shake = wash",
+    "list": [
+      {
+        "effect": "DELAY",
+        "time": 0.5,
+        "echo": 0.4,
+        "wet-level": 0.3,
+        "dry-level": 1.0,
+        "cross-feed": 0.3,
+        "highpass-cutoff": 0.3,
+        "lowpass-cutoff": 0.8
+      },
+      {
+        "effect": "REVERB",
+        "time": 0.85,
+        "wet-level": 0.25,
+        "dry-level": 1.0,
+        "highpass-cutoff": 0.3
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "row": 1,
+      "param": "wet-level",
+      "depth": 0.5
+    },
+    "shake": {
+      "row": 0,
+      "param": "wet-level",
+      "depth": 0.6
+    },
+    "trigger": {
+      "row": 2
+    }
+  }
+}

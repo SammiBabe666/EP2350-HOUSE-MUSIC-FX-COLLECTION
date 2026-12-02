@@ -1,0 +1,39 @@
+{
+  "pack": "HOUSE OF MOTION",
+  "side": "GREEN",
+  "button_position": 1,
+  "status": "Achievable",
+  "preset": {
+    "pos": 0,
+    "name": "VELVET FILTER",
+    "comment": "smooth warm low-pass. handle opens, shake blooms",
+    "list": [
+      {
+        "effect": "DIST",
+        "amount": 2.0,
+        "mix": 0.2,
+        "lowpass-cutoff": 0.7
+      },
+      {
+        "effect": "LOWPASS",
+        "cutoff": 0.12
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "row": 1,
+      "param": "cutoff",
+      "depth": 0.88
+    },
+    "shake": {
+      "row": 1,
+      "param": "cutoff",
+      "depth": 0.4
+    },
+    "trigger": {
+      "row": 2
+    }
+  }
+}

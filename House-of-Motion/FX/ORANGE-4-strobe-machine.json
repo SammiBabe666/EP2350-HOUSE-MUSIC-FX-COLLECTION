@@ -1,0 +1,48 @@
+{
+  "pack": "HOUSE OF MOTION",
+  "side": "ORANGE",
+  "button_position": 4,
+  "status": "Achievable approximation",
+  "preset": {
+    "pos": 3,
+    "name": "STROBE MACHINE",
+    "comment": "16th strobe gate. handle = strobe speed, shake = flash",
+    "list": [
+      {
+        "effect": "HIGHPASS",
+        "cutoff": 0.05
+      },
+      {
+        "effect": "DELAY",
+        "time": 0.05,
+        "wet-level": 0.0,
+        "dry-level": 1.0,
+        "echo": 0.0
+      },
+      {
+        "effect": "SAMPLE"
+      }
+    ],
+    "handle": {
+      "target": "lfo",
+      "param": "speed",
+      "depth": 8.0
+    },
+    "shake": {
+      "row": 0,
+      "param": "cutoff",
+      "depth": 0.5
+    },
+    "lfo": {
+      "row": 1,
+      "param": "dry-level",
+      "depth": 1.0,
+      "shape": "square",
+      "speed": 8.27,
+      "phase": 0
+    },
+    "trigger": {
+      "row": 2
+    }
+  }
+}
