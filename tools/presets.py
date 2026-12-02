@@ -103,7 +103,7 @@ PRESETS = [
                     "~124 BPM.",
         "live": "Hold it low through a breakdown, push in on the downbeat of the drop. The "
                 "pump keeps running whatever the handle does, so the groove never stops.",
-        "sources": "Sustained vocals, pads, organ chords, Rhodes, spoken word, full loops.",
+        "sources": "Sustained vocals, spoken word, and pad, organ, Rhodes or loop samples.",
         "application": "Breakdown-to-drop builds; turning a static pad or a held vocal into "
                        "a pumping one.",
         "limits": "No compressor or sidechain exists: the pump is an LFO on a volume "
@@ -148,7 +148,7 @@ PRESETS = [
                     "moves even when the handle is still.",
         "live": "Ride the handle slowly over 8 or 16 bars. Shake on a guitar or vocal "
                 "accent.",
-        "sources": "Disco samples, funk guitar, Rhodes, vocal hooks, string stabs, basslines.",
+        "sources": "Vocal hooks, and disco, funk guitar, Rhodes, string-stab or bassline samples.",
         "application": "Filter-house sweeps; making a dull sample sound like a record.",
         "limits": "LOWPASS has no resonance control; the EQ peak supplies the bite. The "
                   "shake is sized so peak + LFO + shake never passes 1.0. There's no "
@@ -191,7 +191,7 @@ PRESETS = [
                     "notes.",
         "live": "Sing or play a long note and push the handle to tighten the chop. Shake "
                 "at the end of a phrase for a stutter fill.",
-        "sources": "Sampled vocals, sung lines, spoken word, organ, pads, synth chords.",
+        "sources": "Sung lines, spoken word, and vocal, organ, pad or synth-chord samples.",
         "application": "Vocal hooks, call-and-response, turning pads into rhythm.",
         "limits": "No gate exists: the chop is a square LFO on DELAY dry level, "
                   "free-running and not tempo-synced. If the LFO turns out to be "
@@ -233,7 +233,7 @@ PRESETS = [
         "lfo_text": "Slowly drifts the echoes left and right.",
         "live": "Shout a word, shake on it, push the handle and let the space carry the "
                 "breakdown.",
-        "sources": "Vocals, MC shouts, claps, piano chords, crowd noise, spoken word.",
+        "sources": "Vocals, MC shouts, real hand claps, spoken word, and piano or crowd samples.",
         "application": "Breakdowns, vocal throws, end-of-set moments.",
         "limits": "Delay time is fixed at one beat at 124 BPM. Uses both the DELAY and "
                   "REVERB once-per-chain allowances.",
@@ -272,7 +272,7 @@ PRESETS = [
         "lfo_text": "None. The pressure only moves when you move it.",
         "live": "Push on the drop to make the bass physically bigger; pull back for "
                 "breakdowns.",
-        "sources": "Basslines, kicks, low voices, drones, full mixes, spoken word.",
+        "sources": "Low voices, spoken word, and bassline, kick or drone samples.",
         "application": "Making a thin loop club-heavy; low-voice spoken word.",
         "limits": "No limiter or compressor exists. Set the volume knob under the lid with "
                   "the handle fully pushed; everything below that is safe.",
@@ -312,7 +312,7 @@ PRESETS = [
                     "envelope retriggering.",
         "live": "Twist the handle slowly in and out. Hum one note into the mic for an "
                 "instant acid line.",
-        "sources": "Basslines, hummed notes, synth lines, voices, drum loops.",
+        "sources": "Hummed notes, voices, and bassline, synth or drum-loop samples.",
         "application": "Acid builds; turning a vocal into a lead line.",
         "limits": "LOWPASS has no resonance; resonance is a high-Q EQ peak, so the handle "
                   "sweeps the peak rather than a filter. Only one of resonance or cutoff "
@@ -356,7 +356,7 @@ PRESETS = [
                     "drifting.",
         "live": "Throw a chord stab or a word with shake, push the handle, let it ring into "
                 "the next phrase, pull back.",
-        "sources": "Chord stabs, rimshots, vocals, spoken word, percussion.",
+        "sources": "Vocals, spoken word, percussion near the mic, and chord-stab or rimshot samples.",
         "application": "Dub-techno and deep-house grooves, transitions.",
         "limits": "One handle: feedback is on it; darkness is fixed and LFO-drifted. Delay "
                   "time is a dotted 8th at 124 BPM, not synced.",
@@ -401,7 +401,7 @@ PRESETS = [
         "lfo_text": "A slow, random flicker on the final low-pass, like failing lights.",
         "live": "Push in through a breakdown; click back to clean on the drop for maximum "
                 "contrast.",
-        "sources": "Pads, drones, vocals, full mixes, ambient textures, spoken word.",
+        "sources": "Vocals, spoken word, and pad, drone or ambient-texture samples.",
         "application": "Breakdowns, set endings, ambient interludes.",
         "limits": "Uses both the DELAY and REVERB once-per-chain allowances. Very long "
                   "tails: leave room before switching back to clean.",
