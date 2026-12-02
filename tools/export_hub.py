@@ -395,7 +395,7 @@ def docs_section():
 <li><b>acid circuit</b> may howl near speakers at full handle: keep the mic away from monitors.</li>
 </ul>
 <h3 id="validation">validation</h3>
-<p>checked by <code>tools/validate.py</code> in the source repo: strict json, exactly four presets at <code>pos 0–3</code>, documented effect and parameter names only, every value and every modulated value in range, delay/reverb once per chain, sample block at row 0 with the trigger on it, valid handle/shake/lfo targets, no duplicate chains, samples named 1–4.wav in an accepted format, and the disk payload within ≈1 mb. the same rules as this hub's pack builder.</p>
+<p>checked by <code>tools/validate.py</code> in the source repo: strict json, exactly four presets at <code>pos 0–3</code>, documented effect and parameter names only, every value and every modulated value in range, delay/reverb once per chain, sample block at row 0 with the trigger on it, valid handle/shake/lfo targets, no duplicate chains, samples named 1–4.wav in an accepted format, and the disk payload within ≈1 mb. the same rules as this hub's <span class="nd">ND FX Maker</span>.</p>
 </section>""".replace("REPO", REPO)
 
 
