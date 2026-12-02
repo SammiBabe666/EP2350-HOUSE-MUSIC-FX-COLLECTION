@@ -1,201 +1,163 @@
-# Design Notes — EP-2350 House Music FX Collection
+# Design Notes — EP-2350 HOUSE MUSIC collection
 
-Two house-music instruments for the teenage engineering EP-2350 FX.MIC, by **Nola Drift**.
+- **HOUSE OF MOTION** — *Feel the groove.* The dance floor. Warmth, rhythm, disco, movement.
+- **AFTERHOURS TRANSMISSION** — *Lose the clock.* The underground. Darkness, hypnosis, deep textures, late-night energy.
 
-- **HOUSE OF MOTION** — *Feel the groove.* The dance floor.
-- **AFTERHOURS TRANSMISSION** — *Lose the clock.* The underground afterparty.
-
-Per-effect detail (all ten required fields for all 16 effects) is in
-[FX-Reference.md](FX-Reference.md). This file covers the hardware research, the
-achievable-vs-aspirational calls, and the pack-level material.
+Per-preset detail is in [FX-Reference.md](FX-Reference.md). This file covers the hardware
+research, the design translation, and the pack-level material.
 
 ---
 
-## 1. Hardware research: what the EP-2350 can and can't do
+## 1. Hardware research
 
-Sources: the official guide at teenage.engineering/guides/ep-2350.
+Source: teenage.engineering/guides/ep-2350.
 
-| Area | What the hardware actually offers | What that means for these packs |
+| Area | What the EP-2350 actually offers | Consequence |
 |---|---|---|
-| Buttons | **Orange** button: no effect + 4 preset slots (pos 0–3). **White** button: choose one of 4 samples. **Grey** button: play it. | There is **no green button**. Each pack ships as two disks — ORANGE SIDE and GREEN SIDE — both played from the orange button. |
-| Position 0 | The orange button's "no effect" position is built in. | CLEAN is guaranteed bit-for-bit untouched. Packs never define it. |
-| Effects | DIST, LOWPASS, HIGHPASS, DELAY, REVERB, EQUALISER, HARMONY, SAMPLE, SPRING-MIX, RING, SSB. DELAY, REVERB, HARMONY, SSB: once per chain. | Every preset is built only from these. |
-| Handle | One parameter per preset, `base + depth × position`, or the LFO's speed. | Exactly one handle target per effect; inverted (negative depth) where "push = darker" reads better. |
-| Shake | One parameter per preset, temporary offset. | Each effect has its own shake personality (duck, wah, stutter, flash, bloom, throw, shimmer, wash, swell, snarl, apparition, blast, dub throw, clank, spin, surge). |
-| LFO | One per preset: sine, square, sawtooth, random. Speed has no documented range. | Used for pump, chop, strobe, wobble, chorus-style drift. Not tempo-synced. |
-| Samples | 4 WAVs named 1–4.wav, ≈1 MB disk total, oneshot / hold / startstop. | 4 synthesized house tools per pack, 610–730 KB per disk. |
-| Output | Line level, "not hi-fi", no limiter. | Distortion and EQ gains are capped; set the output pot with the handle fully pushed. |
+| Effect selection | **Orange** button: built-in *no effect* + 4 preset slots (`pos` 0–3). **White**: pick one of 4 samples. **Grey**: play it. | 4 presets per pack. Clean is the hardware bypass, so it's always untouched. |
+| Effects | DIST, LOWPASS, HIGHPASS, DELAY, REVERB, EQUALISER, HARMONY, SAMPLE, SPRING, RING, SSB. DELAY, REVERB, HARMONY, SSB once per chain. Processed in list order. | Every chain uses only these, in a deliberate order. |
+| Handle | One parameter: base + depth × position (0–100%), or the LFO's speed. | One expressive move per preset. |
+| Shake | One parameter, temporary offset. | A different gesture for every preset. |
+| LFO | One: sine, square, sawtooth or random. No documented speed range or polarity. | Treated as bipolar and cycles-per-second; every value checked for the worst case. |
+| Samples | 1–4.wav, about 1 MB in total, one-shot / hold / start-stop. | 4 original synthesized samples per pack, 430–520 KB on disk. |
+| Output | Line level, "not hi-fi", no limiter. | Saturation and EQ boosts are capped. |
 
-### Achievable vs. aspirational
+### Design translation
 
-| Brief asked for | Reality on the EP-2350 | What the pack does instead |
+The original brief described orange and green performance banks with eight effects
+per pack. The EP-2350 has one effect button with four slots, so each pack was cut to its
+strongest four presets, and the clean position is the hardware's own bypass:
+
+| Pack | Kept (the release) | Left out |
 |---|---|---|
-| Sidechain pumping (CLUB PUMP) | No compressor or sidechain. | Sawtooth LFO on DELAY dry-level (wet at 0, so DELAY is just a volume stage) = ramp-shaped duck. |
-| Gating / chopping (VOCAL CHOPPER, STROBE MACHINE, RAVE COLLAPSE) | No gate. | Square LFO on DELAY dry-level. |
-| Tempo-synced anything | No tempo, clock or sync. | LFO speeds and delay times are tuned for ~124 BPM and free-running. Retune for other tempos. |
-| Handle controlling pump *depth* | Only LFO **speed** is documented as a handle target. | CLUB PUMP's handle opens a filter instead (the classic filtered-pump move). Changing it to `"target": "lfo", "param": "depth"` is untested and could stop the unit from starting. |
-| Resonant filter (ACID CIRCUIT) | LOWPASS has only `cutoff`. | High-Q EQUALISER peak supplies resonance; handle sweeps the peak. |
-| Handle on resonance *and* cutoff | One handle target. | Handle sweeps the peak position; resonance is fixed high. |
-| Chorus (GOLDEN HOUR) | No chorus effect. | Very short DELAY with a slow sine LFO on `time` — the standard chorus recipe. |
-| Pitch shifting (GHOST VOCAL) | HARMONY, pitch 0.5–2.0. | Fully achievable: octave down (0.5). |
-| Stereo echo | DELAY `cross-feed` and `balance`. | Fully achievable. |
-| Two-parameter handles (feedback *and* darkness) | One handle target. | Feedback goes on the handle; darkness is fixed or slowly LFO-drifted. |
+| HOUSE OF MOTION | CLUB PUMP · DISCO FEVER · VOCAL CHOPPER · HANDS UP | Strobe Machine, Velvet Filter, Warehouse Echo, Golden Hour |
+| AFTERHOURS TRANSMISSION | SUB PRESSURE · ACID CIRCUIT · MIDNIGHT DUB · BLACKOUT | Ghost Vocal, Rave Collapse, Concrete Room, Hypnotic Loop |
+
+The left-out designs are in the repo history (commit `8db1d7c`) if they're ever wanted as
+a second volume.
+
+### Achievable vs. approximated
+
+| Wanted | EP-2350 reality | What the pack does |
+|---|---|---|
+| Sidechain pump (CLUB PUMP) | No compressor or sidechain | Sawtooth LFO on a DELAY used only as a volume stage (wet 0). Free-running at ~124 BPM. |
+| Gated chops (VOCAL CHOPPER) | No gate | Square LFO on the DELAY dry level at 8th notes; the delay's own short echo fills the gaps. |
+| Resonant acid filter (ACID CIRCUIT) | LOWPASS has only `cutoff` | Narrow, high-gain EQUALISER peak = resonance. Handle sweeps it; a sawtooth LFO pulses a LOWPASS after the drive. |
+| Handle on pump depth | Only LFO `speed` is a documented handle target | Handle opens a filter instead — the classic filtered-pump move. |
+| Handle on two things (feedback *and* darkness) | One handle target | Feedback on the handle; darkness fixed and LFO-drifted (MIDNIGHT DUB). |
+| Tempo sync | None | LFO speeds and delay times set from 124 BPM: quarter 0.484 s, dotted 8th 0.363 s, 16th 0.121 s. |
+| Parallel dry/wet routing | `BUS` isn't documented | Not used. All chains are serial; dry levels stay at 1.0 where the source should stay present. |
+
+### Safety margins
+
+- Worst case is assumed for every modulation: LFO bipolar (base ± depth), and handle +
+  shake + LFO summed where they touch the same parameter. Nothing can leave its range.
+- Delay feedback never exceeds 0.85 even mid-shake (highest: BLACKOUT shake, 0.80).
+- DIST: amount 3–12 at rest, mix ≤ 0.45; the only big jump is ACID CIRCUIT's shake (to 30).
+- CLUB PUMP's volume stage rests at 0.7, so it's slightly quieter than clean.
 
 ---
 
 ## 2. Pack summaries
 
 ### HOUSE OF MOTION — *Feel the groove.*
+*House Music / Classic House / Disco House / Funky House*
 
-Warm, bright, funky and pumping. Every effect is built to make a sound move
-with the groove, never against it. Low end is protected in every spatial
-effect so the kick stays tight.
-
-| Side | Pos | Effect | One-line role | Handle | Shake |
+| Pos | Preset | Role | Handle | Shake | LFO |
 |---|---|---|---|---|---|
-| ORANGE | 0 | CLEAN | Hardware bypass | — | — |
-| ORANGE | 1 | CLUB PUMP | Quarter-note duck | Filter brightness | Hard duck |
-| ORANGE | 2 | DISCO FEVER | Warm moving disco tone | Low-pass sweep | Wah accent |
-| ORANGE | 3 | VOCAL CHOPPER | 8th-note vocal chops | Chop hardness | Stutter burst |
-| ORANGE | 4 | STROBE MACHINE | 16th → 32nd strobe | Strobe speed | Flash (thin-out) |
-| GREEN | 0 | CLEAN | Hardware bypass | — | — |
-| GREEN | 1 | VELVET FILTER | Smooth DJ low-pass | Cutoff | Filter bloom |
-| GREEN | 2 | WAREHOUSE ECHO | Syncopated stereo echo | Feedback | Echo throw |
-| GREEN | 3 | GOLDEN HOUR | Warm polish + shimmer | Saturation | Shimmer bloom |
-| GREEN | 4 | HANDS UP | Big delay + reverb | Reverb amount | Delay wash |
+| 0 | CLEAN | Hardware bypass | — | — | — |
+| 1 | CLUB PUMP | Quarter-note pump | Filter: muffled → bright | Kick thump (low boost) | Sawtooth pump on volume |
+| 2 | DISCO FEVER | Warm moving disco tone | Filter-house sweep | Wah accent | Swimming presence peak |
+| 3 | VOCAL CHOPPER | 8th-note chops | Soft → hard chop | Stutter fill | Square chop on volume |
+| 4 | HANDS UP | Big echo + hall | Reverb flood | Echo throw | Slow stereo drift |
 
 Samples: groove loop (start/stop), disco stab, dancefloor riser (hold), clap roll.
 
 ### AFTERHOURS TRANSMISSION — *Lose the clock.*
+*House Music / Deep House / Tech House / Underground*
 
-Dark, hypnotic, industrial. Darker filters, longer feedback, octave-down
-voices, metallic edges and heavier saturation than HOUSE OF MOTION — but
-every maximum is still capped short of runaway or harshness.
-
-| Side | Pos | Effect | One-line role | Handle | Shake |
+| Pos | Preset | Role | Handle | Shake | LFO |
 |---|---|---|---|---|---|
-| ORANGE | 0 | CLEAN | Hardware bypass | — | — |
-| ORANGE | 1 | SUB PRESSURE | Low-end weight | Saturation | Sub swell |
-| ORANGE | 2 | ACID CIRCUIT | Resonant acid squelch | Peak sweep | Distortion snarl |
-| ORANGE | 3 | GHOST VOCAL | Octave-down haunted voice | Darkness (inverted) | Reverb apparition |
-| ORANGE | 4 | RAVE COLLAPSE | Gated distortion drain | High-pass collapse | Distortion blast |
-| GREEN | 0 | CLEAN | Hardware bypass | — | — |
-| GREEN | 1 | MIDNIGHT DUB | Dark dub delay | Feedback | Dub throw |
-| GREEN | 2 | CONCRETE ROOM | Short concrete room | Room size | Ring-mod clank |
-| GREEN | 3 | HYPNOTIC LOOP | Evolving 16th echoes | Repetition | Stereo spin |
-| GREEN | 4 | BLACKOUT | Massive dark wash | Reverb amount | Feedback surge |
+| 0 | CLEAN | Hardware bypass | — | — | — |
+| 1 | SUB PRESSURE | Low-end weight | Saturation | Sub swell | — |
+| 2 | ACID CIRCUIT | Resonant squelch | Resonance sweep | Distortion snarl | 8th-note filter pulse |
+| 3 | MIDNIGHT DUB | Dark dub echo | Feedback | Dub throw | Drifting echo tone |
+| 4 | BLACKOUT | Massive dark wash | Reverb flood | Feedback surge | Random flicker |
 
 Samples: warehouse loop (start/stop), metal hit, sub drop, blackout drone (hold).
 
 ---
 
-## 3. Comparing the two packs
+## 3. The two packs compared
 
 | | HOUSE OF MOTION | AFTERHOURS TRANSMISSION |
 |---|---|---|
 | Mood | Daylight, joy, sweat | 3 AM, hypnosis, pressure |
-| Filters | Open, bright, presence peaks | Closed, dark, low-passed tails |
-| Saturation | Warm, light (DIST 2–4) | Heavy, controlled (DIST 6–14, shakes to 34) |
-| Space | Bright halls and ping-pong echoes | Concrete rooms, dub echoes, black washes |
-| Modulation | Groove-locked pumps, chops and wobbles | Drifting, random, evolving |
-| Voice | Diva chops, golden polish | Octave-down ghosts |
-| Handle feel | "Open up" — pushing = brighter, bigger | "Go deeper" — pushing = darker, heavier, more |
-| Shake feel | Celebratory accents | Violent or eerie events |
+| Filters | Opening, bright, presence peaks | Dark, low-passed tails, a screaming resonance |
+| Saturation | Warm and light (DIST 4) | Heavy and controlled (DIST 3–12, snarl to 30) |
+| Space | Bright hall, quarter-note throws | Dub echoes, a black wash |
+| Movement | Groove-locked pump, chop and wah | Pulsing, drifting, flickering |
+| Handle feel | "Open up": brighter, bigger | "Go deeper": heavier, darker, longer |
+| Shake feel | Celebratory accents | Violent or immersive events |
 
-Shared DNA: the same CLEAN position, the same ~124 BPM tuning, the same
-"one handle, one shake, one job" design, and complementary roles — a set can
-start in HOUSE OF MOTION and descend into AFTERHOURS TRANSMISSION.
+Shared: the same clean bypass, the same ~124 BPM tuning, sample-first chains, one handle /
+one shake / one job per preset. A set can start in HOUSE OF MOTION and descend into
+AFTERHOURS TRANSMISSION.
 
 ---
 
 ## 4. Recommended effect order
 
-Slot order already follows a performance arc on each side:
+Each pack's slots already run from groove to drama, with the biggest effect one click
+before clean so you can slam back to dry on the drop:
 
-- **Orange sides** go from groove → colour → rhythm → destruction
-  (PUMP → FEVER → CHOPPER → STROBE; PRESSURE → ACID → GHOST → COLLAPSE).
-  The most extreme effect is one click before CLEAN, so you can slam back to
-  dry on the drop.
-- **Green sides** go from subtle → space → bigger space
-  (VELVET → WAREHOUSE → GOLDEN → HANDS UP; DUB → CONCRETE → HYPNOTIC → BLACKOUT).
+- HOUSE OF MOTION: PUMP → FEVER → CHOPPER → HANDS UP
+- AFTERHOURS TRANSMISSION: PRESSURE → ACID → DUB → BLACKOUT
 
-Suggested set order across disks:
-
-1. HOUSE OF MOTION — GREEN (warm-up: filters, echoes, polish)
-2. HOUSE OF MOTION — ORANGE (peak time: pump, chops, strobes)
-3. AFTERHOURS TRANSMISSION — ORANGE (the turn: pressure, acid, ghosts)
-4. AFTERHOURS TRANSMISSION — GREEN (deep end: dub, rooms, blackout)
-
-Disk swaps take a restart, so plan them between tracks or sets.
+Across a set: HOUSE OF MOTION for the warm-up and peak time, AFTERHOURS TRANSMISSION for
+the turn into the deep end. Swapping packs means copying files and a restart, so do it
+between sets.
 
 ---
 
-## 5. Live-performance demonstration plan
+## 5. Live demonstration plan (≈8 minutes)
 
-A ~10-minute demo video or live set, one disk at a time. Feed the EP-2350
-into a mixer or koii (not headphones). Set the output pot with the handle
-fully pushed on the loudest preset first.
+Run the mic into a mixer or KO II, not headphones. Set the volume knob with the loudest
+preset's handle fully pushed.
 
-**HOUSE OF MOTION — ORANGE (3 min)**
-1. Start the groove loop (white → 1, grey). CLEAN for 4 bars.
-2. CLUB PUMP on a sung held note; handle low → push in over 8 bars. Shake on the 1.
-3. DISCO FEVER over the loop; slow 16-bar handle sweep.
-4. VOCAL CHOPPER on a sustained vocal; push for harder chops, shake for a stutter fill.
-5. STROBE MACHINE for the last bar; push all the way; click to CLEAN on the drop.
+**HOUSE OF MOTION (4 min)**
+1. Groove loop (white 1, grey). Clean for 4 bars.
+2. CLUB PUMP on a held sung note: handle low, push in over 8 bars, shake on the one.
+3. DISCO FEVER over the loop with the disco stab: a 16-bar filter sweep.
+4. VOCAL CHOPPER on a sustained vocal: push for harder chops, shake for a stutter fill.
+5. HANDS UP: shout a word, shake to throw it, push into the hall; click to clean.
 
-**HOUSE OF MOTION — GREEN (2 min)**
-1. VELVET FILTER intro from muffled to open.
-2. WAREHOUSE ECHO: a clap roll (white → 4) with an echo throw.
-3. GOLDEN HOUR on spoken word to show the polish.
-4. HANDS UP: shout one word, push, shake for the wash.
-
-**AFTERHOURS TRANSMISSION — ORANGE (3 min)**
+**AFTERHOURS TRANSMISSION (4 min)**
 1. Warehouse loop + SUB PRESSURE; push on the drop.
-2. ACID CIRCUIT: hum one note, ride the handle like a cutoff knob, shake to snarl.
-3. GHOST VOCAL: spoken line, push so it sinks; shake for the apparition.
-4. RAVE COLLAPSE over 4 bars into a sub drop (white → 3), back to CLEAN.
-
-**AFTERHOURS TRANSMISSION — GREEN (2 min)**
-1. MIDNIGHT DUB on metal hits (white → 2), dub throws with shake.
-2. CONCRETE ROOM on claps; shake for the clank.
-3. HYPNOTIC LOOP: one syllable → a pattern; shake to spin it.
-4. BLACKOUT over the drone (white → 4, hold); push to total wash; release to silence.
+2. ACID CIRCUIT: hum one note and ride the handle like a cutoff knob; shake to snarl.
+3. MIDNIGHT DUB on metal hits (white 2): dub throws with shake, handle for long trails.
+4. BLACKOUT over the drone (white 4, hold): push to total wash, release into silence.
 
 ---
 
 ## 6. Quality-control checklist
 
-Run `python3 tools/validate.py` first (checks JSON, ranges, rows, once-per-chain,
-sample names and disk size). Then on the hardware, for each of the four disks:
+**Static (done for this release — `python3 tools/validate.py`)**
+- [x] Both configs are strict JSON with exactly 4 presets at pos 0–3.
+- [x] Only documented effects and parameter names; every value in range.
+- [x] DELAY / REVERB / HARMONY / SSB at most once per chain.
+- [x] SAMPLE at row 0 of every chain; trigger row 0.
+- [x] Handle, shake and LFO rows and parameters exist; worst-case reach stays in range.
+- [x] Delay feedback ≤ 0.85 in the worst case.
+- [x] No duplicate chains.
+- [x] Samples named 1–4.wav, valid WAV, valid play modes; disk payload within ≈1 MB.
+- [x] Clean bypass untouched (it's hardware; configs only define pos 0–3).
 
-**Load**
-- [ ] Disk copied to the drive root, ejected, unit restarts without error.
-- [ ] Pack name appears; all four presets and CLEAN cycle on the orange button.
-- [ ] All four samples select (white) and play (grey) with the right playmode.
-
-**Every preset**
-- [ ] CLEAN is unaffected.
-- [ ] Handle at 0%, 50% and 100% matches FX-Reference.md.
-- [ ] Handle at 100% is not harsh, clipping or runaway.
-- [ ] Shake does its own distinct thing and settles back.
-- [ ] Tested on: drum loop, four-on-the-floor kick, hats/claps, bassline, synth
-      stab, sampled vocal, spoken word, ambient texture.
-- [ ] No mic feedback with the speaker at normal distance (ACID CIRCUIT and
-      CONCRETE ROOM most at risk).
-
-**Tuning (expected first-pass adjustments)**
-- [ ] LFO speeds feel right at your tempo (pump on quarters, chopper on 8ths,
-      strobe on 16ths). Adjust `speed` in `tools/presets.py`.
-- [ ] CLUB PUMP ramp direction is "duck then swell" (if not, set `phase` 0.5 or
-      flip LFO depth).
-- [ ] Delay times sit in the groove (WAREHOUSE ECHO 0.36, MIDNIGHT DUB 0.55,
-      HYPNOTIC LOOP 0.27).
-- [ ] GOLDEN HOUR wobble is chorus, not seasick.
-- [ ] Output pot set with the loudest preset's handle fully in.
-
-**Identity**
-- [ ] HOUSE OF MOTION sounds warm, vibrant, funky, danceable.
-- [ ] AFTERHOURS TRANSMISSION sounds dark, hypnotic, industrial, underground.
-- [ ] No two effects feel like the same effect.
-
-After any change: `python3 tools/build.py && python3 tools/validate.py`.
+**On hardware (still to do)**
+- [ ] Each pack loads after eject; all four presets and clean cycle; samples play in their modes.
+- [ ] Handle at 0 / 50 / 100% matches FX-Reference.md; 100% isn't harsh or clipping.
+- [ ] Each shake does its own thing and settles back.
+- [ ] Tested on: drum loop, four-on-the-floor kick, hats and claps, bassline, synth stab, sampled vocal, spoken word, ambient texture.
+- [ ] CLUB PUMP ramps "duck then swell" (if backwards, set `phase` 0.5); VOCAL CHOPPER chops deep enough (if the LFO is unipolar, lower its dry-level base).
+- [ ] ACID CIRCUIT doesn't howl at normal speaker distance.
+- [ ] Identity: HOUSE OF MOTION warm, vibrant, funky, danceable; AFTERHOURS TRANSMISSION dark, hypnotic, industrial, underground.

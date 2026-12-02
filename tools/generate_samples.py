@@ -2,8 +2,9 @@
 """
 Synthesize the eight original samples for the collection.
 
-Deterministic (fixed seed) so the WAVs are reproducible. 32 kHz, 16-bit mono,
-well under the EP-2350's ~1 MB disk limit per pack.
+Deterministic (fixed seed) so the WAVs are reproducible. 22.05 kHz, 16-bit mono,
+peaks at -3 dBFS, TPDF dither, loops wrap their tails so they repeat without a
+click. Well under the EP-2350's ~1 MB disk limit per pack.
 
     python3 tools/generate_samples.py          # writes into build/samples/
 """
@@ -12,7 +13,7 @@ import wave
 
 import numpy as np
 
-SR = 32000
+SR = 22050
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "build", "samples")
 rng = np.random.default_rng(2350)
@@ -68,13 +69,16 @@ def hat(length=0.12, decay=0.04):
     return hp(rng.standard_normal(n), 6000) * env(n, 0.0005, decay)
 
 
-def place(buf, sound, at_sec, gain=1.0):
+def place(buf, sound, at_sec, gain=1.0, wrap=False):
     s = int(at_sec * SR)
     e = min(len(buf), s + len(sound))
     buf[s:e] += sound[: e - s] * gain
+    rest = sound[e - s:]
+    if wrap and len(rest):  # loop: tails continue at the start of the loop
+        buf[: len(rest)] += rest * gain
 
 
-def normalize(x, peak=0.89):  # ≈ -1 dBFS
+def normalize(x, peak=0.708):  # -3 dBFS
     m = np.max(np.abs(x))
     return x if m == 0 else x / m * peak
 
@@ -89,7 +93,8 @@ def fade(x, ms=4):
 
 def write(name, x):
     os.makedirs(OUT, exist_ok=True)
-    data = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    tpdf = (rng.random(len(x)) - rng.random(len(x))) / 32768  # TPDF dither, 1 LSB
+    data = np.round(np.clip(x + tpdf, -1, 1) * 32767).astype("<i2")
     path = os.path.join(OUT, name + ".wav")
     with wave.open(path, "wb") as w:
         w.setnchannels(1)
@@ -105,12 +110,12 @@ def motion_groove_loop(bpm=124):
     beat = 60 / bpm
     buf = np.zeros(int(beat * 8 * SR))  # exactly 2 bars -> seamless loop
     for b in range(8):
-        place(buf, kick(), b * beat, 1.0)
-        place(buf, hat(0.2, 0.07), b * beat + beat / 2, 0.35)       # offbeat open hat
-        place(buf, hat(0.05, 0.015), b * beat + beat * 0.25, 0.15)  # shuffle tick
-        place(buf, hat(0.05, 0.015), b * beat + beat * 0.75, 0.15)
+        place(buf, kick(), b * beat, 1.0, True)
+        place(buf, hat(0.2, 0.07), b * beat + beat / 2, 0.35, True)       # offbeat open hat
+        place(buf, hat(0.05, 0.015), b * beat + beat * 0.25, 0.15, True)  # shuffle tick
+        place(buf, hat(0.05, 0.015), b * beat + beat * 0.75, 0.15, True)
         if b % 2 == 1:
-            place(buf, clap(), b * beat, 0.55)
+            place(buf, clap(), b * beat, 0.55, True)
     return normalize(np.tanh(buf * 1.3))  # gentle glue
 
 
@@ -150,11 +155,11 @@ def warehouse_loop(bpm=122):
     rumble = onepole_lp(rng.standard_normal(int(beat * SR)), 90)
     rumble = normalize(rumble, 1.0) * env(len(rumble), 0.05, 0.25)
     for b in range(8):
-        place(buf, kick(0.5, 120, 42, 0.025, 0.22), b * beat, 1.0)
-        place(buf, rumble, b * beat + beat * 0.25, 0.45)
-        place(buf, metal_tick(), b * beat + beat * 0.5, 0.18)
+        place(buf, kick(0.5, 120, 42, 0.025, 0.22), b * beat, 1.0, True)
+        place(buf, rumble, b * beat + beat * 0.25, 0.45, True)
+        place(buf, metal_tick(), b * beat + beat * 0.5, 0.18, True)
         if b in (3, 7):
-            place(buf, metal_tick(), b * beat + beat * 0.75, 0.12)
+            place(buf, metal_tick(), b * beat + beat * 0.75, 0.12, True)
     return normalize(np.tanh(buf * 1.6))
 
 
@@ -188,7 +193,7 @@ def blackout_drone():
     air = onepole_lp(rng.standard_normal(len(x)), 400) * 0.6
     s = np.tanh((s + air) * 0.8)
     swell = np.clip(x / 0.6, 0, 1)
-    return fade(normalize(s * swell, 0.7), 30)  # dense, so peak lower
+    return fade(normalize(s * swell, 0.6), 30)  # dense, so peak lower
 
 
 GENERATORS = {

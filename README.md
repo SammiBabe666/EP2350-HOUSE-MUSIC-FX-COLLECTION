@@ -1,112 +1,79 @@
 # EP-2350 HOUSE MUSIC FX COLLECTION
 
-**Two house-music instruments for the teenage engineering EP-2350 FX.MIC — by Nola Drift.**
+**Two approaches to the dance floor.** From the warmth and energy of classic house to the
+hypnotic darkness of underground afterhours, these EP-2350 FX collections are designed to
+make every performance move. By **Nola Drift**.
 
-| | Pack | Tagline | Role |
-|---|---|---|---|
-| 01 | **HOUSE OF MOTION** | *FEEL THE GROOVE.* | the dance floor |
-| 02 | **AFTERHOURS TRANSMISSION** | *LOSE THE CLOCK.* | the underground afterparty |
+📖 **[Open the guide on the FX-MIC hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/house-music.html)** — every preset explained, every sample playable, downloads.
 
-16 custom effects (8 per pack) plus 8 original synthesized samples. Every effect
-is built only from what the EP-2350 really does.
+| | Pack | Tagline | Genre | Presets |
+|---|---|---|---|---|
+| 01 | **HOUSE OF MOTION** | *FEEL THE GROOVE.* | Classic, disco and funky house | CLUB PUMP · DISCO FEVER · VOCAL CHOPPER · HANDS UP |
+| 02 | **AFTERHOURS TRANSMISSION** | *LOSE THE CLOCK.* | Deep, tech and underground house | SUB PRESSURE · ACID CIRCUIT · MIDNIGHT DUB · BLACKOUT |
 
----
+Each pack: 4 presets on the orange button (after the mic's built-in clean position) and
+4 original synthesized samples on the white button. Every chain starts with the sample
+block, so the samples run through whichever effect is active.
 
-## How the packs fit the hardware
+## Download
 
-The EP-2350 has **one** effect button, the orange one: *no effect* + 4 preset slots.
-There is no green button. So each pack comes as **two disks**:
-
-- **ORANGE SIDE** — performance FX (pump, filters, chops, strobes, acid, distortion)
-- **GREEN SIDE** — space FX (echoes, rooms, reverbs, polish)
-
-Both are played from the orange button. **Position 0 is always the hardware's own
-clean bypass** and is never touched. The four samples (white = select,
-grey = play) are the same on both sides.
-
-### HOUSE OF MOTION
-
-| Pos | ORANGE SIDE | GREEN SIDE |
-|---|---|---|
-| 0 | CLEAN | CLEAN |
-| 1 | CLUB PUMP | VELVET FILTER |
-| 2 | DISCO FEVER | WAREHOUSE ECHO |
-| 3 | VOCAL CHOPPER | GOLDEN HOUR |
-| 4 | STROBE MACHINE | HANDS UP |
-
-Samples: 1 groove loop (start/stop) · 2 disco stab · 3 dancefloor riser (hold) · 4 clap roll
-
-### AFTERHOURS TRANSMISSION
-
-| Pos | ORANGE SIDE | GREEN SIDE |
-|---|---|---|
-| 0 | CLEAN | CLEAN |
-| 1 | SUB PRESSURE | MIDNIGHT DUB |
-| 2 | ACID CIRCUIT | CONCRETE ROOM |
-| 3 | GHOST VOCAL | HYPNOTIC LOOP |
-| 4 | RAVE COLLAPSE | BLACKOUT |
-
-Samples: 1 warehouse loop (start/stop) · 2 metal hit · 3 sub drop · 4 blackout drone (hold)
-
----
+- [`dist/HOUSE_OF_MOTION.zip`](dist/HOUSE_OF_MOTION.zip) — config.json, 1–4.wav, README
+- [`dist/AFTERHOURS_TRANSMISSION.zip`](dist/AFTERHOURS_TRANSMISSION.zip) — config.json, 1–4.wav, README
+- [`dist/HOUSE_MUSIC_COLLECTION.zip`](dist/HOUSE_MUSIC_COLLECTION.zip) — everything
 
 ## Install
 
-1. Download a disk from [`dist/`](dist) (or copy a `fx-mic-disk-ORANGE` / `fx-mic-disk-GREEN` folder).
-2. Connect the EP-2350 by USB-C and push the handle to power on. A drive called **fx-mic disk** appears.
-3. Back up what's on the drive, then copy the disk's **five files** (`config.json`, `1.wav`–`4.wav`) to the drive root.
-4. Eject. The unit restarts with the new pack.
+1. Update to the latest EP-2350 firmware (reload-on-eject needs 1.0.5+).
+2. Remove the lower lid, connect USB-C and push the handle to power on. The **fx-mic disk** drive appears.
+3. **Back up** the files already on the drive — that's how you restore the original configuration later.
+4. Copy the pack's five files (`config.json`, `1.wav`–`4.wav`) to the drive **root**.
+5. Eject. The mic restarts with the pack.
 
-Only one disk fits on the unit at a time. If the unit won't start, hold white + grey
-while powering on connected to a computer and restore a backup.
-
----
+Won't start? Hold **white + grey** while it powers on and replace config.json.
+Full steps: [Documentation/Installation.md](Documentation/Installation.md).
 
 ## Docs
 
-- [Documentation/FX-Reference.md](Documentation/FX-Reference.md) — all 16 effects: purpose, sound, chain, parameters, handle min/mid/max, shake, sources, uses, limitations
-- [Documentation/Design-Notes.md](Documentation/Design-Notes.md) — hardware research, achievable vs. approximated effects, pack summaries, pack comparison, effect order, live demo plan, QC checklist
+- [FX-Reference.md](Documentation/FX-Reference.md) — all 8 presets: purpose, sound, chain, parameters, handle min/mid/max, shake, sources, uses, limitations
+- [Design-Notes.md](Documentation/Design-Notes.md) — hardware research, achievable vs. approximated, pack comparison, effect order, live demo plan, QC checklist
+- [Installation.md](Documentation/Installation.md) · [Sample-Inventory.md](Documentation/Sample-Inventory.md)
+- Pack notes: [House-of-Motion/README.md](House-of-Motion/README.md) · [Afterhours-Transmission/README.md](Afterhours-Transmission/README.md)
 
 ### Honest notes
 
-The EP-2350 has no gate, compressor, chorus, resonance control or tempo sync.
-CLUB PUMP, VOCAL CHOPPER, STROBE MACHINE and RAVE COLLAPSE build their pumps and
-gates from an LFO on a volume stage; GOLDEN HOUR's chorus is a modulated short
-delay; ACID CIRCUIT's resonance is a narrow EQ peak. These are labelled
-**Achievable approximation** in the reference. LFO speeds and delay times are
-tuned for ~124 BPM and are free-running — expect to fine-tune by ear.
-
----
+The EP-2350 has no gate, compressor, sidechain, resonance control or tempo sync. CLUB PUMP
+and VOCAL CHOPPER build their pump and chop from an LFO on a volume stage, and ACID
+CIRCUIT's resonance is a narrow EQ peak; these are labelled *achievable approximation*.
+LFOs and delay times are tuned to ~124 BPM and free-running. Every config passes the static
+validator below; **none has been confirmed on hardware yet**.
 
 ## Repo layout
 
 ```
 House-of-Motion/
-  fx-mic-disk-ORANGE/      config.json + 1-4.wav  → copy to the drive root
-  fx-mic-disk-GREEN/       config.json + 1-4.wav
-  FX/                      one reference JSON per effect
-  Samples/                 the four samples with descriptive names
+  fx-mic-disk/      config.json + 1-4.wav → copy to the drive root
+  FX/               one preset JSON per effect
+  Samples/          the four samples with descriptive names
+  README.md         pack notes (also inside the pack zip)
 Afterhours-Transmission/   (same layout)
-dist/                      zipped disks
+dist/               zips
 Documentation/
 tools/
-  presets.py               every effect, defined once (edit here)
-  generate_samples.py      synthesizes the 8 samples (deterministic)
-  build.py                 writes disks, FX refs, zips, FX-Reference.md
-  validate.py              checks disks against the EP-2350 spec
+  presets.py            every preset and sample, defined once (edit here)
+  generate_samples.py   synthesizes the 8 samples (deterministic)
+  build.py              writes disks, FX JSON, READMEs, zips, FX-Reference.md
+  validate.py           static checks against the EP-2350 guide and hub builder rules
 ```
 
-Rebuild after any change:
-
 ```
-python3 tools/generate_samples.py
-python3 tools/build.py
-python3 tools/validate.py
+python3 tools/generate_samples.py && python3 tools/build.py && python3 tools/validate.py
 ```
 
----
+## Licence
 
-Part of the [Unofficial TE FX-MIC Hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub) ·
-Support: [buymeacoffee.com/sammibabe666](https://buymeacoffee.com/sammibabe666)
+Samples, presets and docs: CC BY 4.0, credit "Nola Drift" — free for any music, including
+commercial releases. Scripts in `tools/`: MIT. See [LICENSE](LICENSE). No teenage
+engineering factory samples or proprietary assets are included.
 
-Not affiliated with teenage engineering.
+Part of the [Unofficial TE FX-MIC Hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/) ·
+[buy me a coffee](https://buymeacoffee.com/sammibabe666) · Not affiliated with teenage engineering.
