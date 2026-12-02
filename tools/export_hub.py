@@ -468,7 +468,7 @@ def write_page(hub):
         '<tr><td><b>start here if…</b></td><td>you want the peak of the night</td><td>you want the room to go dark</td></tr>')
     body = f"""<body>
 <div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
-<nav><a href="./">← all collections</a><a href="#house-of-motion">house of motion</a><a href="#afterhours-transmission">afterhours transmission</a><a href="#docs">docs</a><a class="dl" href="{zall_link}" {dl_attrs(ALL_KEY)}>download ↓</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<nav><a href="./">← all collections</a><a href="#house-of-motion">house of motion</a><a href="#afterhours-transmission">afterhours transmission</a><a href="#docs">docs</a><a href="./#help">not working?</a><a class="dl" href="{zall_link}" {dl_attrs(ALL_KEY)}>download ↓</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
 <div class="wrap"><aside>
 {chr(10).join(aside)}
 </aside><main>
@@ -495,6 +495,7 @@ def write_page(hub):
 
 {downloads_section(hub)}
 
+<div class="callout" style="margin-top:34px"><b>not working?</b> the hub has a <a href="./#help">troubleshooting guide</a> for the most common problems: the drive not showing up, the mic not starting, "not enough disk space", built‑in sounds playing instead of the pack, and more.</div>
 <div class="support"><p><b>these packs are free, forever.</b> if they found a place in your music, you can say thanks with a coffee. 🖤</p><a class="button" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></div>
 <div class="brandfoot"><img src="media/nola_drift_logo.png" alt="Nola Drift" width="900" height="569" loading="lazy"></div>
 <footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="{REPO}">house music on github</a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>
