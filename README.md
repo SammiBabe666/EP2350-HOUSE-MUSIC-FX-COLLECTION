@@ -77,3 +77,7 @@ engineering factory samples or proprietary assets are included.
 
 Part of the [Unofficial TE FX-MIC Hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/) ·
 [buy me a coffee](https://buymeacoffee.com/sammibabe666) · Not affiliated with teenage engineering.
+
+## Compliance
+
+Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
